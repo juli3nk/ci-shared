@@ -31,6 +31,6 @@ jobs:
       - name: GoReleaser release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        uses: dagger/dagger-for-github@v8.4.1
+        uses: juli3nk/dagger-for-github@v0.0.1
         with:
           call: goreleaser release --token-env GITHUB_TOKEN --token env:GITHUB_TOKEN

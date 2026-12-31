@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       lang_ext:
-        description: "L'extension de fichier spécifique au langage du projet (ex: go, ts, py)"
+        description: "The language-specific file extension of the project (e.g., go, ts, py)"
         required: false
         type: string
         default: ""
@@ -76,7 +76,7 @@ jobs:
 
       - name: Detect changed files
         id: git-changed-files
-        uses: dagger/dagger-for-github@v8.4.1
+        uses: juli3nk/dagger-for-github@v0.0.1
         with:
           call: gitlocal changed-files --base-ref=${{ steps.git-change-refs.outputs.base_ref }} --head-ref="${{ steps.git-change-refs.outputs.head_ref }}" --ext="md" --ext="yaml:yaml" --ext="yaml:yml" --ext="json" ${{ inputs.lang_ext != '' && format('--ext="lang:{0}"', inputs.lang_ext) || '' }} github-output
 

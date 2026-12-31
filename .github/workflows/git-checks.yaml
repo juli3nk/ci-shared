@@ -4,11 +4,11 @@ on:
   workflow_call:
     inputs:
       refs_base:
-        description: "L'extension de fichier spécifique au langage du projet (ex: go, ts, py)"
+        description: "Base git reference of the commit range to lint (commitlint --from); typically the merge-base with the target branch, as output by changes.yaml"
         required: true
         type: string
       refs_head:
-        description: "L'extension de fichier spécifique au langage du projet (ex: go, ts, py)"
+        description: "Head git reference of the commit range to lint (commitlint --to); typically the tip of the current branch, as output by changes.yaml"
         required: true
         type: string
 
@@ -27,12 +27,12 @@ jobs:
           fetch-depth: 0
 
       - name: Lint commits
-        uses: dagger/dagger-for-github@v8.4.1
+        uses: juli3nk/dagger-for-github@v0.0.1
         with:
           call: commitlint lint --from ${{ inputs.refs_base }} --to ${{ inputs.refs_head }} --default-config
 
       - name: Scan for secrets
-        uses: dagger/dagger-for-github@v8.4.1
+        uses: juli3nk/dagger-for-github@v0.0.1
         with:
           verb: check
           args: gitleaks:detect
