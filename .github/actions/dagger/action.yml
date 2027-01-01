@@ -1,0 +1,36 @@
+name: Dagger
+description: 'Run Dagger commands in GitHub Actions with the Dagger CLI version pinned by ci-shared'
+
+inputs:
+  verb:
+    description: 'CLI verb (check, call, run, download, up, functions, shell, query)'
+    required: false
+    default: "call"
+  call:
+    description: 'Function and arguments for dagger call'
+    required: false
+    default: ""
+  args:
+    description: 'Arguments to pass to CLI'
+    required: false
+    default: ""
+
+outputs:
+  output:
+    description: 'Job output'
+    value: ${{ steps.dagger.outputs.output }}
+  traceURL:
+    description: 'Dagger Cloud trace URL'
+    value: ${{ steps.dagger.outputs.traceURL }}
+
+runs:
+  using: composite
+  steps:
+    - name: Run Dagger
+      id: dagger
+      uses: juli3nk/dagger-for-github@v0.0.1
+      with:
+        version: v0.21.12
+        verb: ${{ inputs.verb }}
+        call: ${{ inputs.call }}
+        args: ${{ inputs.args }}

@@ -58,3 +58,7 @@ jobs:
 ## Toolchains
 
 Dagger modules are declared in `dagger.json` and pulled from `github.com/juli3nk/daggerverse`.
+
+### Dagger version
+
+Workflows run Dagger through the composite action `.github/actions/dagger/action.yml`, referenced as `juli3nk/ci-shared/.github/actions/dagger@main`. It wraps [`juli3nk/dagger-for-github`](https://github.com/juli3nk/dagger-for-github) and pins the Dagger CLI version; the version is set only there.
