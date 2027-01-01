@@ -76,7 +76,7 @@ jobs:
 
       - name: Detect changed files
         id: git-changed-files
-        uses: juli3nk/dagger-for-github@v0.0.1
+        uses: juli3nk/ci-shared/.github/actions/dagger@main
         with:
           call: gitlocal changed-files --base-ref=${{ steps.git-change-refs.outputs.base_ref }} --head-ref="${{ steps.git-change-refs.outputs.head_ref }}" --ext="md" --ext="yaml:yaml" --ext="yaml:yml" --ext="json" ${{ inputs.lang_ext != '' && format('--ext="lang:{0}"', inputs.lang_ext) || '' }} github-output
 

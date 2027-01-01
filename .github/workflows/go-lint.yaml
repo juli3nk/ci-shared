@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install Dagger
-        uses: juli3nk/dagger-for-github@v0.0.1
+        uses: juli3nk/ci-shared/.github/actions/dagger@main
 
       - name: Lint Go
         run: |
